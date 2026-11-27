@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Roosevelt House : parfums de créateurs et d'Orient. Choisissez votre parfum, commandez sur WhatsApp.">
+<title>Roosevelt House</title>
+</head>
+<body>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#0b0907; --ink-2:#141110; --ink-3:#1d1916; --line:rgba(244,235,222,.12); --line-2:rgba(244,235,222,.22);
+  --cream:#f4ebde; --mute:rgba(244,235,222,.62); --soft:rgba(244,235,222,.4);
+  --gold:#d6b27a; --wa:#25d366; --wa-ink:#06301a;
+  --glow:#d0701e;
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gx:max(20px,env(safe-area-inset-left,0px)); --gxr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gx);padding-right:var(--gxr)}
+.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.serif{font-family:var(--display);font-weight:400}
+em{font-style:italic}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+
+/* dust */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.9}
+main,header,footer{position:relative;z-index:2}
+
+/* header */
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;padding:14px var(--gxr) 14px var(--gx);display:flex;align-items:center;gap:18px;transition:background .4s,backdrop-filter .4s}
+.top.solid{background:rgba(11,9,7,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--display);font-size:19px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.brand b{font-weight:400;color:var(--gold)}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:13.5px;color:var(--mute)}
+.nav a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:transform .25s,background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:var(--wa-ink)}
+.btn-wa:hover{background:#3ae07a}
+.btn-ghost{border:1px solid var(--line-2);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream)}
+.btn-sm{height:38px;padding:0 16px;font-size:13px}
+.wa-ico{width:18px;height:18px;flex:none}
+@media (max-width:860px){.nav{display:none}.top .btn{margin-left:auto}}
+@media (max-width:420px){.top .brand{font-size:15px;letter-spacing:.16em}.top{gap:10px}}
+
+/* hero */
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;padding:110px var(--gxr) 70px var(--gx);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(42% 38% at 50% 58%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 70%),radial-gradient(30% 30% at 20% 30%,rgba(42,79,168,.28),transparent 70%),radial-gradient(28% 30% at 82% 26%,rgba(122,42,82,.35),transparent 70%);z-index:-2;filter:blur(10px)}
+.hero-in{text-align:center;max-width:1100px;position:relative}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(58px,13.5vw,210px);line-height:.86;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance}
+.hero h1 em{color:var(--gold)}
+.hero p{max-width:520px;margin:26px auto 0;color:var(--mute);font-size:17px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero-bottles{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hb{position:absolute;bottom:4%;height:min(46vh,430px);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));transition:transform .2s linear}
+.hb img{height:100%;width:auto;animation:float 7s ease-in-out infinite}
+.hb.l{left:4%;transform:rotate(-9deg)} .hb.r{right:4%;transform:rotate(8deg)}
+.hb.r img{animation-delay:-3.5s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.scroll-cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--cream),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:760px){.hb{height:30vh;bottom:2%}.hb.l{left:-8%}.hb.r{right:-8%}.hero p{font-size:15.5px}}
+
+/* showcase */
+.show{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.s-glow{position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 55% at var(--gxp,64%) 55%,color-mix(in srgb,var(--glow) 62%,transparent),transparent 72%),linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--glow) 14%,var(--ink)) 60%,var(--ink));transition:--gxp .6s}
+.s-ghost{position:absolute;top:50%;left:0;white-space:nowrap;font-family:var(--display);font-style:italic;font-size:clamp(120px,22vw,340px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(244,235,222,.1);translate:0 -50%;z-index:-1;will-change:transform}
+.s-floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:-1}
+.bottles{position:absolute;inset:0;perspective:1300px}
+.sb{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,opacity;opacity:0}
+.sb .rot{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.sb img{height:min(68vh,640px);width:min(46vw,640px);object-fit:contain;max-width:none;transform:translate(-50%,-50%);-webkit-box-reflect:below -2px linear-gradient(transparent 72%,rgba(255,255,255,.16));filter:drop-shadow(0 40px 50px rgba(0,0,0,.5));cursor:pointer;-webkit-user-drag:none;user-select:none}
+.sb .halo{position:absolute;left:0;top:0;width:min(62vh,560px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 70%,transparent),transparent);filter:blur(30px);opacity:.75}
+.texts{position:absolute;inset:0;pointer-events:none}
+.st{position:absolute;top:50%;width:min(470px,40vw);translate:0 -50%;opacity:0;will-change:transform,opacity}
+.st.left{left:max(6vw,var(--gx))} .st.right{right:max(6vw,var(--gxr))}
+.st .num{font-size:12px;letter-spacing:.3em;color:var(--soft);font-weight:600}
+.st .brandn{margin-top:22px;font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.st h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5.4vw,84px);line-height:.95;letter-spacing:-.015em;margin:10px 0 18px;text-wrap:balance}
+.st p{color:var(--mute);margin:0;font-size:16.5px;max-width:40ch}
+.st .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);font-size:12.5px;color:var(--cream);white-space:nowrap}
+.st .acts{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.st.on{pointer-events:auto}
+.s-dots{position:absolute;right:max(22px,var(--gxr));top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:10px;z-index:3}
+.s-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:background .3s,transform .3s}
+.s-dots i.on{background:var(--cream);transform:scale(1.5)}
+.s-hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.s-hint::before{content:"";width:22px;height:22px;border:1px solid var(--line-2);border-radius:50%;background:radial-gradient(circle,var(--cream) 0 3px,transparent 4px);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(244,235,222,.06)}}
+@media (max-width:760px){
+  .st{left:var(--gx)!important;right:var(--gxr)!important;width:auto;top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));translate:none}
+  .st h2{font-size:clamp(34px,10vw,48px);margin:6px 0 10px}
+  .st .brandn{margin-top:8px}
+  .st p{font-size:14.5px}
+  .st .meta{margin-top:12px}.st .acts{margin-top:16px}
+  .sb img{height:36svh;width:80vw}
+  .sb .halo{width:40svh}
+  .st p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .s-dots{top:96px;translate:none;right:var(--gxr)}
+  .s-hint{bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+}
+
+/* section heads */
+.sec{padding:120px 0 110px;position:relative}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,104px);line-height:.92;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+.sec-head h2 em{color:var(--gold)}
+.sec-head p{max-width:400px;color:var(--mute);margin:0}
+
+/* collection */
+.collection{background:linear-gradient(var(--ink),var(--ink-2) 18%,var(--ink-2) 82%,var(--ink))}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+.filter{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);font-size:13.5px;color:var(--mute);transition:all .25s}
+.filter:hover{color:var(--cream)}
+.filter.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.search{margin-left:auto;position:relative;flex:0 1 280px;min-width:0}
+.search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line-2);background:rgba(244,235,222,.04);color:var(--cream);padding:0 18px 0 42px;font:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--gold)}
+.search svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:16px;height:16px;opacity:.6}
+.count{font-size:13px;color:var(--soft);margin:-12px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.search{flex:1 1 100%;margin-left:0;order:-1}}
+.card{position:relative;border-radius:22px;background:var(--ink-3);border:1px solid var(--line);overflow:hidden;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .3s;outline:none}
+.card.in{opacity:1;transform:none}
+.card:hover,.card:focus-visible,.card.act{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.card .vis{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(60% 50% at 50% 60%,color-mix(in srgb,var(--c) 45%,transparent),transparent 75%)}
+.card .vis img{height:78%;width:auto;object-fit:contain;filter:drop-shadow(0 20px 22px rgba(0,0,0,.5));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .vis.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.card .vis.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(20,17,16,.85))}
+.card:hover .vis img,.card.act .vis img{transform:translateY(-10px) rotate(-4deg) scale(1.05)}
+.card .vis.photo img{transform:none!important}
+.card:hover .vis.photo img{transform:scale(1.06)!important}
+.card .tag{position:absolute;left:12px;top:12px;z-index:1;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(11,9,7,.55);backdrop-filter:blur(6px);border:1px solid var(--line)}
+.card .info{padding:16px 18px 18px}
+.card .b{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card h3{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.1;margin:6px 0 8px}
+.card .q{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card .q span:last-child{color:var(--cream)}
+@media (max-width:760px){.card .info{padding:12px 13px 14px}.card h3{font-size:18px}.card .q{font-size:12px}.card .q span:last-child{display:none}}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+
+/* fiche */
+.fiche{position:fixed;z-index:80;width:380px;max-width:calc(100vw - 32px);max-height:min(640px,calc(100svh - 110px));overflow:auto;background:rgba(22,19,17,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line-2);border-radius:24px;padding:24px;box-shadow:0 40px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain}
+.fiche.open{opacity:1;transform:none;pointer-events:auto}
+.fiche::before{content:"";position:absolute;inset:0 0 auto;height:140px;background:radial-gradient(70% 100% at 30% 0,color-mix(in srgb,var(--c) 40%,transparent),transparent);pointer-events:none;border-radius:24px 24px 0 0}
+.f-x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);display:none;place-items:center;font-size:20px;line-height:1;z-index:2;background:rgba(11,9,7,.4)}
+.f-b{position:relative;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.f-n{position:relative;font-family:var(--display);font-size:34px;line-height:1.02;margin:6px 0 4px}
+.f-g{position:relative;font-size:13px;color:var(--mute)}
+.f-lead{margin:14px 0 0;font-size:14.5px;color:var(--cream);opacity:.88}
+.f-row{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13.5px;margin-top:0}
+.f-row:first-of-type{margin-top:16px}
+.f-row dt{color:var(--soft);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+.f-row dd{margin:0;min-width:0}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.size{height:32px;min-width:58px;padding:0 10px;border-radius:10px;border:1px solid var(--line-2);font-size:13px;font-weight:600;transition:all .2s}
+.size.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.notes div{display:flex;gap:8px;margin-bottom:5px}
+.notes b{font-weight:600;color:var(--soft);font-size:11px;letter-spacing:.12em;text-transform:uppercase;min-width:44px;padding-top:2px}
+.meter{display:flex;align-items:center;gap:10px}
+.meter i{display:flex;gap:4px}
+.meter i u{width:22px;height:5px;border-radius:3px;background:var(--line-2);display:block}
+.meter i u.f{background:var(--c,var(--gold))}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.vtab{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);font-size:12.5px}
+.vtab.on{background:var(--cream);color:var(--ink)}
+.f-warn{font-size:12.5px;color:var(--gold);margin-top:14px;padding:10px 12px;border:1px dashed rgba(214,178,122,.4);border-radius:12px}
+.f-foot{position:sticky;bottom:-24px;margin:16px -24px -24px;padding:14px 24px 20px;background:linear-gradient(rgba(22,19,17,.7),rgb(22,19,17) 30%);border-top:1px solid var(--line);z-index:2}
+.fiche.sheet .f-foot{bottom:calc(-22px - env(safe-area-inset-bottom,0px));margin:16px calc(-1*var(--gxr)) calc(-22px - env(safe-area-inset-bottom,0px)) calc(-1*var(--gx));padding:12px var(--gxr) calc(16px + env(safe-area-inset-bottom,0px)) var(--gx)}
+.f-price{display:flex;justify-content:space-between;align-items:baseline}
+.f-price span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.f-price b{font-family:var(--display);font-weight:400;font-size:22px}
+.f-cta{width:100%;margin-top:10px;height:50px;font-size:15px}
+.f-alt{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--mute)}
+.f-alt img{height:42px;width:auto}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:79;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.fiche.sheet{left:0!important;right:0;top:auto!important;bottom:0;width:100%;max-width:none;max-height:82svh;border-radius:26px 26px 0 0;padding:22px var(--gxr) calc(22px + env(safe-area-inset-bottom,0px)) var(--gx);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.fiche.sheet.open{transform:none}
+.fiche.sheet .f-x{display:grid}
+.fiche.sheet .f-img{display:block}
+.f-img{display:none;height:120px;width:auto;margin:-4px auto 8px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.f-img.photo{height:140px;border-radius:14px}
+
+/* order */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{border:1px solid var(--line);border-radius:22px;padding:28px;background:rgba(244,235,222,.025)}
+.step b{font-family:var(--display);font-weight:400;font-size:46px;color:var(--gold);line-height:1}
+.step h3{font-size:18px;margin:16px 0 6px;font-weight:600}
+.step p{margin:0;color:var(--mute);font-size:14.5px}
+.order-cta{margin-top:40px;border-radius:30px;padding:52px 40px;text-align:center;background:radial-gradient(60% 120% at 50% 0,rgba(37,211,102,.22),transparent 70%),var(--ink-3);border:1px solid var(--line)}
+.order-cta h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1;margin:0 0 14px;text-wrap:balance}
+.order-cta p{color:var(--mute);margin:0 auto 26px;max-width:460px}
+.num-txt{display:block;margin-top:14px;font-size:13px;color:var(--soft);user-select:all}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.order-cta{padding:40px 22px}.sec{padding:90px 0 80px}}
+
+footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <a href="#accueil" class="brand">Roosevelt <b>House</b></a>
+  <nav class="nav"><a href="#vitrine">Vitrine</a><a href="#collection">Collection</a><a href="#commander">Commander</a></nav>
+  <a class="btn btn-wa btn-sm js-wa" href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Commander</a>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="hero-bottles" aria-hidden="true">
+    <div class="hb l" data-depth="18"><img src="assets/cut/acqua-profondo.webp" alt=""></div>
+    <div class="hb r" data-depth="-14"><img src="assets/cut/born-roma-donna.webp" alt=""></div>
+  </div>
+  <div class="hero-in">
+    <div class="eyebrow">Parfumerie · Commande sur WhatsApp</div>
+    <h1>Roosevelt <em>House</em></h1>
+    <p>Parfums de créateurs et parfums d'Orient. Choisissez votre flacon, découvrez sa fiche, commandez en un message.</p>
+    <div class="cta">
+      <a class="btn btn-ghost" href="#vitrine">Découvrir la vitrine</a>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Écrire sur WhatsApp</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Défiler<i></i></div>
+</section>
+
+<section class="show" id="vitrine">
+  <div class="stage" id="stage">
+    <div class="s-glow" id="sglow"></div>
+    <div class="s-ghost" id="sghost"></div>
+    <div class="s-floor"></div>
+    <div class="bottles" id="bottles"></div>
+    <div class="texts" id="texts"></div>
+    <div class="s-dots" id="sdots"></div>
+    <div class="s-hint" id="shint">Survolez le flacon</div>
+  </div>
+</section>
+
+<section class="sec collection" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">La collection</div><h2>Tous nos <em>parfums</em></h2></div>
+      <p id="collHint">Passez le curseur sur un flacon : sa fiche s'ouvre avec la contenance, les notes, la tenue et le bouton pour commander.</p>
+    </div>
+    <div class="tools">
+      <button class="filter on" data-f="all">Tous</button>
+      <button class="filter" data-f="Homme">Homme</button>
+      <button class="filter" data-f="Femme">Femme</button>
+      <button class="filter" data-f="Mixte">Mixte</button>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Rechercher un parfum, une note…" aria-label="Rechercher"></label>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="commander">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Commander</div><h2>Trois étapes, <em>un message</em></h2></div></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Choisissez</h3><p>Parcourez la vitrine et la collection, ouvrez la fiche du parfum qui vous plaît.</p></div>
+      <div class="step"><b>02</b><h3>Sélectionnez la contenance</h3><p>Touchez le format en ml voulu dans la fiche, puis « Commander sur WhatsApp ».</p></div>
+      <div class="step"><b>03</b><h3>On vous répond</h3><p>Le message part déjà rempli. Nous confirmons la disponibilité, le prix et la remise.</p></div>
+    </div>
+    <div class="order-cta">
+      <h3>Un parfum en tête&nbsp;?</h3>
+      <p>Écrivez-nous directement, même si vous ne trouvez pas votre parfum dans la collection.</p>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Écrire sur WhatsApp</a>
+      <span class="num-txt" id="numtxt"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="brand" style="font-size:15px">Roosevelt <b>House</b></span><span>Parfums · Commande sur WhatsApp</span><span>© <span id="yr"></span> Roosevelt House</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="fiche" id="fiche" role="dialog" aria-label="Fiche parfum"></aside>
+
+<svg width="0" height="0" style="position:absolute"><defs><path id="wa" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></defs></svg>
+
+<script>
+const DATA = {"products": [{"id": "nuit-homme", "brand": "Yves Saint Laurent", "name": "La Nuit de L'Homme", "concentration": "Eau de Parfum", "sizes": [60, 100], "gender": "Homme", "family": "Boisé épicé", "top": ["Poivre noir", "Anis", "Bergamote"], "heart": ["Lavande", "Labdanum"], "base": ["Vanille", "Patchouli", "Vétiver"], "longevity": "Modérée", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Une séduction nocturne et feutrée : poivre et anis, lavande ambrée, puis un sillage vanillé boisé.", "verified": true, "color": "#d0701e", "img": "assets/cut/nuit-homme.webp", "cut": true}, {"id": "bleu-chanel", "brand": "Chanel", "name": "Bleu de Chanel", "concentration": "Eau de Parfum", "sizes": [50, 100, 150], "gender": "Homme", "family": "Boisé aromatique", "top": ["Citron", "Mandarine"], "heart": null, "base": ["Santal de Nouvelle-Calédonie", "Cèdre", "Vétiver", "Fève tonka", "Vanille"], "longevity": "Longue", "sillage": "Modéré", "season": "Toutes saisons · Bureau · Soirée", "lead": "Un boisé élégant et polyvalent : agrumes nets en ouverture, puis cèdre et santal crémeux qui enveloppent la peau.", "verified": true, "color": "#2a4fa8", "img": "assets/cut/bleu-chanel.webp", "cut": true}, {"id": "kayali-vanilla28", "brand": "Kayali", "name": "Vanilla 28", "concentration": "Eau de Parfum", "sizes": [10, 50, 100], "gender": "Femme", "family": "Ambré vanillé gourmand", "top": ["Orchidée vanille", "Jasmin"], "heart": ["Sucre brun", "Fève tonka"], "base": ["Ambre", "Bois ambré", "Musc", "Patchouli"], "longevity": "Longue", "sillage": "Puissant", "season": "Automne · Hiver · Soirée", "lead": "Une vanille gourmande et chaleureuse, sucre brun et tonka sur un fond ambré musqué qui enveloppe longtemps.", "verified": true, "color": "#7a2a52", "img": "assets/cut/kayali-vanilla28.webp", "cut": true}, {"id": "born-roma-donna", "brand": "Valentino", "name": "Donna Born in Roma", "concentration": "Eau de Parfum", "sizes": [30, 50, 100], "gender": "Femme", "family": "Floral boisé musqué", "top": ["Cassis", "Bergamote"], "heart": ["Jasmin grandiflorum", "Jasmin sambac", "Thé au jasmin"], "base": ["Vanille Bourbon", "Cashmeran", "Bois de gaïac"], "longevity": "Longue", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Un triple jasmin moderne, porté par un cassis pétillant et un fond vanillé boisé très addictif.", "verified": true, "color": "#e4576f", "img": "assets/cut/born-roma-donna.webp", "cut": true}, {"id": "gucci-intense-oud", "brand": "Gucci", "name": "Gucci Intense Oud", "concentration": "Eau de Parfum", "sizes": [90], "gender": "Mixte", "family": "Boisé ambré", "top": ["Poivre", "Encens"], "heart": ["Bois ambré", "Santal", "Cèdre"], "base": ["Cuir", "Patchouli", "Baume de gurjum", "Oud"], "longevity": "Très longue", "sillage": "Puissant", "season": "Automne · Hiver · Soirée", "lead": "Un oud sombre et résineux, fumé d'encens et de cuir, pensé pour les soirées qui marquent.", "verified": true, "color": "#c4922f", "img": "assets/cut/gucci-intense-oud.webp", "cut": true}, {"id": "lv-rose-vents", "brand": "Louis Vuitton", "name": "Rose des Vents", "concentration": "Eau de Parfum", "sizes": [100, 200], "gender": "Femme", "family": "Floral rosé", "top": ["Poivre rose"], "heart": ["Rose centifolia de Grasse", "Iris", "Osmanthus"], "base": null, "longevity": null, "sillage": null, "season": "Printemps · Journée", "lead": "Une rose de Grasse lumineuse et poudrée, rehaussée de poivre et adoucie par l'iris et l'osmanthus.", "verified": true, "color": "#eaa060", "img": "assets/cut/lv-rose-vents.webp", "cut": true}, {"id": "fahrenheit", "brand": "Dior", "name": "Fahrenheit", "concentration": "Eau de Toilette", "sizes": [50, 100, 200], "gender": "Homme", "family": "Cuir boisé aromatique", "top": ["Fleur de muscade", "Lavande", "Cèdre", "Mandarine", "Camomille", "Bergamote", "Aubépine", "Citron"], "heart": ["Feuille de violette", "Muscade", "Santal", "Œillet", "Chèvrefeuille", "Jasmin", "Muguet"], "base": ["Cuir", "Vétiver", "Musc", "Ambre", "Patchouli", "Fève tonka"], "longevity": "Très longue", "sillage": "Puissant", "season": "Automne · Hiver · Soirée", "lead": "Un classique audacieux où la feuille de violette rencontre un cuir pétrolé, à la fois floral, boisé et inoubliable.", "verified": true, "color": "#d2541c", "img": "assets/photo/fahrenheit.webp", "cut": false}, {"id": "acqua-profondo", "brand": "Giorgio Armani", "name": "Acqua di Giò Profondo Parfum", "concentration": "Parfum", "sizes": [50, 100, 200], "gender": "Homme", "family": "Aromatique aquatique boisé", "top": ["Bergamote"], "heart": ["Feuille de violette"], "base": ["Ciste", "Patchouli", "Vétiver"], "longevity": "Longue", "sillage": "Modéré", "season": "Printemps · Été · Soirée", "lead": "Une fraîcheur marine plus profonde et résineuse, où la bergamote plonge vers ciste, patchouli et vétiver.", "verified": true, "color": "#2f5bb0", "img": "assets/cut/acqua-profondo.webp", "cut": true}, {"id": "interdit", "brand": "Givenchy", "name": "L'Interdit", "concentration": "Eau de Parfum", "sizes": [35, 50, 80], "gender": "Femme", "family": "Floral blanc boisé", "top": ["Poire", "Bergamote"], "heart": ["Tubéreuse", "Fleur d'oranger", "Jasmin sambac"], "base": ["Ambroxan", "Vétiver", "Vanille", "Patchouli"], "longevity": "Longue", "sillage": "Puissant", "season": "Automne · Hiver · Soirée", "lead": "Des fleurs blanches lumineuses assombries par patchouli et vétiver ; existe aussi en L'Interdit Rouge, plus épicé.", "verified": true, "alt": {"label": "Existe aussi en L'Interdit Rouge", "img": "assets/cut/interdit-rouge.webp"}, "color": "#e7a99a", "img": "assets/cut/interdit.webp", "cut": true}, {"id": "born-roma-uomo", "brand": "Valentino", "name": "Uomo Born in Roma", "concentration": "Eau de Toilette", "sizes": [50, 100, 150], "gender": "Homme", "family": "Boisé aromatique", "top": ["Feuille de violette", "Gingembre", "Cédrat"], "heart": ["Sauge sclarée", "Menthe poivrée", "Accord sel minéral"], "base": ["Vétiver", "Bois de gaïac", "Cuir"], "longevity": "Longue", "sillage": "Modéré", "season": "Toutes saisons · Soirée", "lead": "Un masculin minéral et salin, gingembre et violette en tête, sur un vétiver fumé à la touche cuirée.", "verified": true, "color": "#7a3044", "img": "assets/cut/born-roma-uomo.webp", "cut": true}, {"id": "black-opium-extreme", "brand": "Yves Saint Laurent", "name": "Black Opium Eau de Parfum Extrême", "concentration": "Eau de Parfum", "sizes": [30, 50, 90], "gender": "Femme", "family": "Floral gourmand", "top": ["Poire", "Mandarine", "Cerise"], "heart": ["Fleur d'oranger", "Jasmin"], "base": ["Café noir", "Vanille", "Patchouli", "Fève tonka"], "longevity": "Longue", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Le café noir de Black Opium intensifié, fruité de poire et cerise, sur une vanille profonde et sensuelle.", "verified": true, "color": "#9a4088", "img": "assets/photo/black-opium-extreme.webp", "cut": false}, {"id": "ombre-leather", "brand": "Tom Ford", "name": "Ombré Leather", "concentration": "Eau de Parfum", "sizes": [50, 100], "gender": "Mixte", "family": "Cuir", "top": ["Cardamome"], "heart": ["Jasmin sambac", "Cuir noir"], "base": ["Patchouli", "Mousse blanche", "Ambre"], "longevity": "Longue", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Un cuir souple et sauvage, éclairé de cardamome et de jasmin, qui évoque grands espaces et veste usée.", "verified": true, "color": "#8a5a36", "img": "assets/photo/ombre-leather.webp", "cut": false}, {"id": "lv-california", "brand": "Louis Vuitton", "name": "California Dream", "concentration": "Eau de Parfum", "sizes": [100, 200], "gender": "Mixte", "family": "Hespéridé", "top": ["Mandarine", "Poire"], "heart": ["Notes florales"], "base": ["Ambrette", "Musc", "Benjoin"], "longevity": "Modérée", "sillage": "Modéré", "season": "Printemps · Été · Journée", "lead": "Un coucher de soleil californien en flacon : mandarine éclatante et poire, adoucies par un fond musqué ambré.", "verified": true, "color": "#c070b8", "img": "assets/cut/lv-california.webp", "cut": true}, {"id": "gentleman-reserve", "brand": "Givenchy", "name": "Gentleman Réserve Privée", "concentration": "Eau de Parfum", "sizes": [60, 100], "gender": "Homme", "family": "Boisé ambré", "top": ["Bergamote", "Absolu de whisky"], "heart": ["Châtaigne", "Concrète d'iris", "Benjoin"], "base": ["Cèdre", "Vétiver"], "longevity": "Longue", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Un gentleman feutré aux accents de whisky, d'iris et de châtaigne, posés sur des bois secs et nobles.", "verified": true, "color": "#c07a2a", "img": "assets/cut/gentleman-reserve.webp", "cut": true}, {"id": "l1212-noir", "brand": "Lacoste", "name": "L.12.12 Noir", "concentration": "Eau de Toilette", "sizes": [50, 100], "gender": "Homme", "family": "Aromatique fruité", "top": ["Ananas", "Pastèque", "Basilic", "Fruits rouges"], "heart": ["Verveine citronnée", "Lavande"], "base": ["Coumarine", "Chocolat noir", "Cashmeran", "Patchouli"], "longevity": "Modérée", "sillage": "Discret", "season": "Printemps · Été · Soirée décontractée", "lead": "Une pastèque juteuse et un basilic vif qui glissent vers un fond doux de chocolat noir et de bois.", "verified": true, "color": "#5a5a5a", "img": "assets/cut/l1212-noir.webp", "cut": true}, {"id": "l1212-blanc", "brand": "Lacoste", "name": "L.12.12 Blanc", "concentration": "Eau de Toilette", "sizes": [50, 100, 175], "gender": "Homme", "family": "Aromatique boisé", "top": ["Pamplemousse", "Cardamome"], "heart": ["Tubéreuse", "Ylang-ylang"], "base": ["Vétiver", "Daim"], "longevity": "Modérée", "sillage": "Discret", "season": "Printemps · Été · Journée", "lead": "Une fraîcheur propre de chemise blanche, pamplemousse et cardamome posés sur un fond doux de daim.", "verified": true, "color": "#cfc8bb", "img": "assets/photo/l1212-blanc.webp", "cut": false}, {"id": "oud-nuclear", "brand": "Fragrance World", "name": "Oud Nuclear", "concentration": "Eau de Parfum", "sizes": [60], "gender": "Mixte", "family": "Boisé oriental", "top": ["Cardamome", "Muscade", "Safran"], "heart": ["Jasmin", "Osmanthus", "Rose"], "base": ["Cèdre", "Cuir", "Oud", "Patchouli", "Fève tonka"], "longevity": "Longue", "sillage": "Puissant", "season": "Automne · Hiver · Soirée", "lead": "Un oud épicé au safran, adouci de rose et d'osmanthus, qui laisse une traînée cuirée et boisée.", "verified": true, "color": "#3a8a58", "img": "assets/cut/oud-nuclear.webp", "cut": true}, {"id": "mousuf", "brand": "Ard Al Zaafaran", "name": "Mousuf", "concentration": "Eau de Parfum", "sizes": [100], "gender": "Mixte", "family": "Fruité gourmand boisé", "top": ["Bergamote", "Prune", "Citron"], "heart": ["Ananas", "Noisette grillée", "Poivre noir"], "base": ["Bois ambré", "Cèdre", "Patchouli"], "longevity": "Longue", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Un fruité sucré et chaleureux : prune et ananas, noisette grillée poivrée, puis un fond ambré boisé.", "verified": true, "color": "#a8541e", "img": "assets/cut/mousuf.webp", "cut": true}, {"id": "vanilla-voyage", "brand": "Maison Asrar", "name": "Vanilla Voyage", "concentration": "Eau de Parfum", "sizes": [100], "gender": "Mixte", "family": "Ambré vanillé gourmand", "top": ["Caramel", "Beurre"], "heart": ["Fève tonka", "Jasmin", "Miel"], "base": ["Ambre", "Vanille", "Musc"], "longevity": null, "sillage": null, "season": "Automne · Hiver", "lead": "Une vanille fondante et beurrée, nappée de caramel et de miel, réchauffée par l'ambre et le musc.", "verified": true, "color": "#d8843a", "img": "assets/cut/vanilla-voyage.webp", "cut": true}, {"id": "petra", "brand": "Lattafa", "name": "Petra", "concentration": "Eau de Parfum", "sizes": [100], "gender": "Femme", "family": "Floral gourmand", "top": ["Prune", "Rhum"], "heart": ["Tubéreuse", "Noix de coco"], "base": ["Musc", "Vanille", "Praliné"], "longevity": "Longue", "sillage": "Puissant", "season": "Automne · Hiver · Soirée", "lead": "Une tubéreuse solaire et crémeuse, prune et rhum en tête, sur un praliné vanillé très sensuel.", "verified": true, "color": "#c46bc0", "img": "assets/photo/petra.webp", "cut": false}, {"id": "oniro", "brand": "Fragrance World", "name": "Oniro", "concentration": "Eau de Parfum", "sizes": [100], "gender": "Homme", "family": "Aromatique marin", "top": ["Pamplemousse", "Mandarine", "Notes marines"], "heart": ["Laurier", "Jasmin"], "base": ["Bois de gaïac", "Mousse de chêne", "Patchouli", "Ambre gris"], "longevity": "Modérée", "sillage": "Modéré", "season": "Printemps · Été · Journée", "lead": "Un frais marin et hespéridé, relevé de laurier, qui sèche sur une mousse boisée et légèrement ambrée.", "verified": true, "color": "#b04a6a", "img": "assets/cut/oniro.webp", "cut": true}, {"id": "man-gold", "brand": "Zara", "name": "Zara Man Gold", "concentration": "Eau de Toilette", "sizes": [90], "gender": "Homme", "family": "Ambré épicé gourmand", "top": ["Citron"], "heart": ["Cannelle", "Praliné"], "base": ["Cardamome", "Patchouli"], "longevity": "Modérée", "sillage": "Modéré", "season": "Automne · Hiver · Soirée", "lead": "Un masculin doux et épicé, citron vif puis praliné à la cannelle, souvent comparé à Black XS.", "verified": true, "color": "#c9a24a", "img": "assets/cut/man-gold.webp", "cut": true}, {"id": "pink-flambe", "brand": "Zara", "name": "Pink Flambé", "concentration": "Eau de Toilette", "sizes": [30, 90], "gender": "Femme", "family": "Fruité gourmand", "top": ["Litchi", "Poire"], "heart": null, "base": ["Chocolat", "Praliné"], "longevity": "Modérée", "sillage": "Modéré", "season": "Printemps · Automne · Journée", "lead": "Un gourmand fruité et espiègle, litchi et poire juteuse fondus dans un praliné chocolaté.", "verified": true, "color": "#de4a62", "img": "assets/cut/pink-flambe.webp", "cut": true}, {"id": "zara", "brand": "Zara", "name": "Collection Zara", "gender": "Femme", "variants": [{"id": "zara-red-vanilla", "brand": "Zara", "name": "Red Vanilla", "concentration": "Eau de Toilette", "sizes": [90, 180], "gender": "Femme", "family": "Fruité gourmand", "top": ["Framboise"], "heart": ["Praliné"], "base": ["Patchouli"], "longevity": null, "sillage": null, "season": "Automne · Hiver", "lead": "Une framboise acidulée enrobée de praliné, avec une touche de patchouli pour la profondeur.", "verified": true}, {"id": "zara-violet-blossom", "brand": "Zara", "name": "Violet Blossom", "concentration": "Eau de Parfum", "sizes": [90, 180], "gender": "Femme", "family": "Floral gourmand", "top": ["Fleur de cerisier"], "heart": ["Magnolia"], "base": ["Vanille", "Fève tonka"], "longevity": "Modérée", "sillage": "Modéré", "season": "Printemps · Automne · Soirée", "lead": "Un floral doux et crémeux, fleur de cerisier et magnolia fondus dans une vanille enveloppante.", "verified": true}, {"id": "zara-wonder-rose", "brand": "Zara", "name": "Wonder Rose", "concentration": "Eau de Toilette", "sizes": [30, 50, 90], "gender": "Femme", "family": "Floral fruité", "top": ["Fruits rouges"], "heart": ["Rose"], "base": ["Vanille"], "longevity": null, "sillage": null, "season": "Printemps · Été · Journée", "lead": "Une rose juvénile et pétillante, ouverte sur des fruits rouges et adoucie d'une vanille légère.", "verified": true}, {"id": "zara-orchid", "brand": "Zara", "name": "Orchid", "concentration": "Eau de Parfum", "sizes": [30, 50, 90, 180], "gender": "Femme", "family": "Hespéridé fruité floral", "top": ["Bergamote"], "heart": ["Orchidée"], "base": ["Vanille"], "longevity": null, "sillage": null, "season": "Toutes saisons · Journée", "lead": "Une orchidée élégante et soyeuse, éclairée de bergamote puis lovée dans une vanille crémeuse.", "verified": true}], "concentration": "Eau de Toilette / Eau de Parfum", "family": "Gourmand · Floral", "verified": true, "lead": "Quatre jus Zara à petit prix : Red Vanilla, Violet Blossom, Wonder Rose et Orchid. Choisissez le vôtre ci-dessous.", "color": "#d0567a", "img": "assets/cut/zara-collection.webp", "cut": true}, {"id": "vanille-exaltante", "brand": "Maison Manël", "name": "Vanille Exaltante", "concentration": "Eau de Toilette", "sizes": null, "gender": "Mixte", "family": "Gourmand vanillé", "top": ["Muscade"], "heart": ["Noix de coco", "Héliotrope", "Rose"], "base": ["Ambre", "Caramel", "Chocolat noir", "Vanille", "Notes boisées"], "longevity": "Longue", "sillage": "Puissant", "season": "Automne · Hiver", "lead": "Une vanille presque comestible, caramel et chocolat noir réveillés de muscade et adoucis de coco.", "verified": true, "color": "#c9a35a", "img": "assets/photo/vanille-exaltante.webp", "cut": false}, {"id": "intense-noir", "brand": "Inconnue (marque orientale probable)", "name": "Intense Noir Le Parfum", "concentration": "Eau de Parfum", "sizes": null, "gender": null, "family": null, "top": null, "heart": null, "base": null, "longevity": null, "sillage": null, "season": null, "lead": "Un parfum sombre et intense au flacon noir grillagé ; composition exacte non confirmée.", "verified": false, "color": "#6a6a72", "img": "assets/cut/intense-noir.webp", "cut": true}, {"id": "cupi-hypnosis", "brand": "Cupid (non confirmé)", "name": "Hypnosis", "concentration": "Eau de Parfum", "sizes": null, "gender": null, "family": null, "top": null, "heart": null, "base": null, "longevity": null, "sillage": null, "season": null, "lead": "Un parfum au flacon carré transparent orné d'un cupidon ; composition non confirmée par une source fiable.", "verified": false, "color": "#7fa7c9", "img": "assets/cut/cupi-hypnosis.webp", "cut": true}, {"id": "matelot", "brand": "Inconnue (générique)", "name": "Matelot", "concentration": "Eau de Parfum", "sizes": [50, 100], "gender": null, "family": null, "top": null, "heart": null, "base": null, "longevity": null, "sillage": null, "season": null, "lead": "Un parfum au flacon rose marqué d'une ancre, vendu en pochette rayée ; notes non publiées.", "verified": false, "color": "#f19a8f", "img": "assets/cut/matelot.webp", "cut": true}], "show": [{"id": "nuit-homme", "title": "La nuit vous appartient."}, {"id": "bleu-chanel", "title": "Le bleu qui ne se démode jamais."}, {"id": "kayali-vanilla28", "title": "La vanille, version addictive."}, {"id": "born-roma-donna", "title": "Rome, en rose et en jasmin."}, {"id": "gucci-intense-oud", "title": "L'oud, sans compromis."}, {"id": "lv-rose-vents", "title": "Une rose qui voyage."}]};
+const CONFIG = {
+  whatsapp: '2290162691871',            // numéro qui reçoit les commandes (format international, sans +)
+  whatsappAffiche: '+229 01 62 69 18 71',
+  prix: 'Sur demande'
+};
+const P = DATA.products, BY = Object.fromEntries(P.map(p => [p.id, p]));
+const SHOW = DATA.show.map(s => ({...BY[s.id], title: s.title}));
+const $ = s => document.querySelector(s);
+const touch = matchMedia('(hover: none)').matches;
+const narrow = () => innerWidth <= 760;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wa = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const GENERIC = 'Bonjour Roosevelt House, je voudrais des informations sur vos parfums.';
+document.querySelectorAll('.js-wa').forEach(a => a.href = wa(GENERIC));
+$('#numtxt').textContent = 'WhatsApp : ' + CONFIG.whatsappAffiche;
+$('#yr').textContent = new Date().getFullYear();
+if (touch) { $('#shint').textContent = 'Touchez le flacon'; $('#collHint').textContent = "Touchez un flacon : sa fiche s'ouvre avec la contenance, les notes, la tenue et le bouton pour commander."; }
+
+/* ---------- colours ---------- */
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i]-v)*t).toString(16).padStart(2,'0')).join(''); };
+let glow = SHOW[0].color;
+const setGlow = c => { glow = c; document.documentElement.style.setProperty('--glow', c); };
+setGlow(glow);
+
+/* ---------- fiche ---------- */
+const LV = {'Modérée':2,'Longue':3,'Très longue':4,'Discret':1,'Modéré':2,'Puissant':4};
+const meter = v => v ? `<span class="meter"><i>${[1,2,3,4].map(n => `<u class="${n <= (LV[v]||0) ? 'f' : ''}"></u>`).join('')}</i>${esc(v)}</span>` : '<span style="color:var(--soft)">À confirmer</span>';
+const list = a => a && a.length ? esc(a.join(', ')) : '<span style="color:var(--soft)">—</span>';
+const fiche = $('#fiche'), scrim = $('#scrim');
+let cur = null, curV = 0, curMl = null, hideT = 0, anchorEl = null;
+
+function render() {
+  const base = cur, v = base.variants ? base.variants[curV] : base;
+  const sizes = v.sizes || [];
+  if (curMl && !sizes.includes(curMl)) curMl = null;
+  if (!curMl && sizes.length) curMl = sizes.includes(100) ? 100 : sizes[sizes.length > 1 ? 1 : 0];
+  const title = base.variants ? `${v.brand} ${v.name}` : `${base.brand} ${base.name}`;
+  const msg = `Bonjour Roosevelt House, je souhaite commander : ${title}${curMl ? ` (${curMl} ml)` : ''}. Est-il disponible et à quel prix ?`;
+  const hasNotes = v.top || v.heart || v.base;
+  fiche.style.setProperty('--c', base.color);
+  fiche.innerHTML = `
+    <button class="f-x" aria-label="Fermer">×</button>
+    <img class="f-img ${base.cut ? '' : 'photo'}" src="${base.img}" alt="">
+    <div class="f-b">${esc(base.brand)}</div>
+    <div class="f-n">${esc(base.variants ? v.name : base.name)}</div>
+    <div class="f-g">${esc([v.gender, v.family].filter(Boolean).join(' · '))}</div>
+    ${base.variants ? `<div class="vtabs">${base.variants.map((x, i) => `<button class="vtab ${i === curV ? 'on' : ''}" data-v="${i}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+    <p class="f-lead">${esc(v.lead)}</p>
+    <dl style="margin:0">
+      <div class="f-row"><dt>Qualité</dt><dd>${esc(v.concentration || 'À confirmer')}</dd></div>
+      <div class="f-row"><dt>Contenance</dt><dd>${sizes.length ? `<div class="sizes">${sizes.map(s => `<button class="size ${s === curMl ? 'on' : ''}" data-ml="${s}">${s} ml</button>`).join('')}</div>` : 'À confirmer sur WhatsApp'}</dd></div>
+      ${hasNotes ? `<div class="f-row"><dt>Notes</dt><dd class="notes"><div><b>Tête</b><span>${list(v.top)}</span></div><div><b>Cœur</b><span>${list(v.heart)}</span></div><div><b>Fond</b><span>${list(v.base)}</span></div></dd></div>` : ''}
+      <div class="f-row"><dt>Tenue</dt><dd>${meter(v.longevity)}</dd></div>
+      <div class="f-row"><dt>Sillage</dt><dd>${meter(v.sillage)}</dd></div>
+      ${v.season ? `<div class="f-row"><dt>Moment</dt><dd>${esc(v.season)}</dd></div>` : ''}
+      <div class="f-row"><dt>Peau</dt><dd>Vaporiser à 15 cm sur peau propre et hydratée (cou, poignets). Peau sensible : testez d'abord sur une petite zone.</dd></div>
+    </dl>
+    ${v.verified === false ? `<div class="f-warn">Composition à confirmer en boutique : demandez-nous les détails sur WhatsApp.</div>` : ''}
+    ${base.alt ? `<div class="f-alt"><img src="${base.alt.img}" alt="">${esc(base.alt.label)}</div>` : ''}
+    <div class="f-foot"><div class="f-price"><span>Prix${curMl ? ' · ' + curMl + ' ml' : ''}</span><b>${esc(CONFIG.prix)}</b></div>
+    <a class="btn btn-wa f-cta" href="${wa(msg)}" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Commander sur WhatsApp</a></div>`;
+}
+fiche.addEventListener('click', e => {
+  const s = e.target.closest('.size'), t = e.target.closest('.vtab');
+  if (s) { curMl = +s.dataset.ml; render(); }
+  else if (t) { curV = +t.dataset.v; curMl = null; render(); }
+  else if (e.target.closest('.f-x')) closeFiche();
+});
+function place() {
+  if (!anchorEl || fiche.classList.contains('sheet')) return;
+  const r = anchorEl.getBoundingClientRect(), w = fiche.offsetWidth, h = fiche.offsetHeight, m = 16;
+  let x = r.right + 18;
+  if (x + w > innerWidth - m) x = r.left - w - 18;
+  if (x < m) x = Math.min(innerWidth - w - m, Math.max(m, r.left + r.width/2 - w/2));
+  let y = r.top + r.height/2 - h/2;
+  y = Math.max(76, Math.min(innerHeight - h - m, y));
+  fiche.style.left = x + 'px'; fiche.style.top = y + 'px';
+}
+function openFiche(p, el, asSheet) {
+  clearTimeout(hideT);
+  if (cur !== p) { cur = p; curV = 0; curMl = null; render(); fiche.scrollTop = 0; }
+  anchorEl = el;
+  document.querySelectorAll('.card.act').forEach(c => c.classList.remove('act'));
+  if (el && el.classList.contains('card')) el.classList.add('act');
+  fiche.classList.toggle('sheet', !!asSheet);
+  scrim.classList.toggle('open', !!asSheet);
+  place();
+  requestAnimationFrame(() => fiche.classList.add('open'));
+}
+function closeFiche() {
+  fiche.classList.remove('open'); scrim.classList.remove('open');
+  document.querySelectorAll('.card.act').forEach(c => c.classList.remove('act'));
+  setTimeout(() => { if (!fiche.classList.contains('open')) cur = null; }, 300);
+}
+const softHide = () => { clearTimeout(hideT); hideT = setTimeout(() => { if (!fiche.classList.contains('sheet')) closeFiche(); }, 220); };
+fiche.addEventListener('mouseenter', () => clearTimeout(hideT));
+fiche.addEventListener('mouseleave', softHide);
+scrim.addEventListener('click', closeFiche);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeFiche(); });
+function bindFiche(el, getP) {
+  const sheetMode = () => touch || narrow();
+  el.addEventListener('mouseenter', () => { if (!sheetMode()) openFiche(getP(), el, false); });
+  el.addEventListener('mouseleave', () => { if (!sheetMode()) softHide(); });
+  el.addEventListener('click', e => { if (e.target.closest('a')) return; e.preventDefault(); openFiche(getP(), el, sheetMode()); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFiche(getP(), el, sheetMode()); } });
+}
+
+/* ---------- showcase ---------- */
+const N = SHOW.length, show = $('#vitrine'), bottlesEl = $('#bottles'), textsEl = $('#texts');
+show.style.height = `${(N + 0.8) * 100}svh`;
+const sb = [], st = [];
+SHOW.forEach((p, i) => {
+  const right = i % 2 === 0; // bottle on right, text left
+  const b = document.createElement('div'); b.className = 'sb'; b.style.setProperty('--c', p.color);
+  b.innerHTML = `<div class="rot"><div class="halo"></div><img src="${p.img}" alt="${esc(p.brand + ' ' + p.name)}" tabindex="0"></div>`;
+  bottlesEl.appendChild(b); sb.push({el: b, rot: b.firstChild, img: b.querySelector('img'), right});
+  const t = document.createElement('div'); t.className = 'st ' + (right ? 'left' : 'right');
+  t.innerHTML = `<div class="num">${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}</div>
+    <div class="brandn">${esc(p.brand)} · ${esc(p.name)}</div>
+    <h2>${esc(p.title)}</h2><p>${esc(p.lead)}</p>
+    <div class="meta"><span class="chip">${esc(p.concentration)}</span><span class="chip">${esc(p.gender)}</span><span class="chip">${esc(p.family)}</span></div>
+    <div class="acts"><button class="btn btn-ghost btn-sm js-open">Voir la fiche</button><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${wa(`Bonjour Roosevelt House, je souhaite commander : ${p.brand} ${p.name}. Est-il disponible et à quel prix ?`)}"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Commander</a></div>`;
+  textsEl.appendChild(t); st.push(t);
+  bindFiche(sb[i].img, () => p);
+  t.querySelector('.js-open').addEventListener('click', () => openFiche(p, sb[i].img, touch || narrow()));
+  $('#sdots').insertAdjacentHTML('beforeend', '<i></i>');
+});
+const dots = [...$('#sdots').children], ghost = $('#sghost'), glowEl = $('#sglow');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+let tiltX = 0, tiltY = 0, tx = 0, ty = 0, prog = 0, active = -1;
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = (e.clientX/innerWidth - .5); ty = (e.clientY/innerHeight - .5); } });
+
+function frameShow(time) {
+  const vh = innerHeight, top = show.getBoundingClientRect().top;
+  const raw = -top / vh - 0.4;
+  const p = clamp(raw, 0, N - 1);
+  prog += (p - prog) * (reduce ? 1 : 0.14);
+  tiltX += (tx - tiltX) * .08; tiltY += (ty - tiltY) * .08;
+  const W = innerWidth, mob = narrow();
+  const t = time / 1000;
+  let a = Math.round(prog);
+  sb.forEach((b, i) => {
+    const l = prog - i;                      // 0 = centred
+    const al = Math.abs(l), sg = Math.sign(l);
+    const out = clamp((al - 0.18) / 0.82, 0, 1), e = ease(out);
+    const cx = mob ? W/2 : (b.right ? W*0.66 : W*0.34);
+    const cy = mob ? vh*0.3 : vh*0.52;
+    const x = cx + (mob ? 0 : (b.right ? 1 : -1) * e * W * 0.12) + tiltX * 30;
+    const y = cy - sg * e * vh * 0.95 + Math.sin(t*1.1 + i) * 8 * (1 - e) + tiltY * 18;
+    const rz = sg * e * (b.right ? 28 : -28) + tiltX * -4;
+    const ry = -l * 34 + tiltX * 22 + Math.sin(t*.6 + i) * 6;
+    const s = 1 - e * 0.35;
+    const o = clamp(1 - (al - 0.32) / 0.4, 0, 1);
+    b.el.style.opacity = o;
+    b.el.style.transform = `translate3d(${x}px,${y}px,0)`;
+    b.rot.style.transform = `rotateZ(${rz}deg) rotateY(${ry}deg) scale(${s})`;
+    b.img.style.pointerEvents = al < 0.3 ? 'auto' : 'none';
+    const txo = clamp(1 - (al - 0.12) / 0.3, 0, 1);
+    st[i].style.opacity = txo;
+    st[i].style.transform = `translate3d(0,${-l * (mob ? 40 : 80)}px,0)`;
+    st[i].classList.toggle('on', txo > 0.6);
+  });
+  if (a !== active) { active = a; dots.forEach((d, i) => d.classList.toggle('on', i === a)); ghost.textContent = SHOW[a].name; glowEl.style.setProperty('--gxp', narrow() ? '50%' : (a % 2 === 0 ? '66%' : '34%')); }
+  const i0 = Math.floor(prog), i1 = Math.min(N-1, i0 + 1);
+  if (show.getBoundingClientRect().top < vh && show.getBoundingClientRect().bottom > 0) setGlow(mix(SHOW[i0].color, SHOW[i1].color, prog - i0));
+  ghost.style.transform = `translate3d(${-(prog % 1) * W * 0.5 + W*0.08}px,0,0)`;
+}
+
+/* ---------- hero parallax ---------- */
+const hbs = [...document.querySelectorAll('.hb')];
+function frameHero() {
+  const y = scrollY;
+  hbs.forEach(h => { const d = +h.dataset.depth; h.style.translate = `${tiltX * d}px ${y * 0.25 + tiltY * d}px`; });
+  $('#top').classList.toggle('solid', y > 40);
+}
+
+/* ---------- dust ---------- */
+const cv = $('#dust'), cx = cv.getContext('2d');
+let dpr = 1, D = [], lastY = scrollY, vel = 0;
+function sizeDust() {
+  dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  const n = narrow() ? 38 : 80;
+  D = Array.from({length: n}, () => ({x: Math.random(), y: Math.random(), r: Math.random()*1.6 + .4, s: Math.random()*.25 + .05, z: Math.random()*.8 + .2, w: Math.random()*6.28}));
+}
+function frameDust(t) {
+  const dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .1;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const [r, g, b] = hex(glow), W = cv.width, H = cv.height;
+  for (const p of D) {
+    p.y -= (p.s * .0012 + vel * .00035 * p.z);
+    p.x += Math.sin(t/2000 + p.w) * .00025;
+    if (p.y < -0.02) p.y = 1.02; if (p.y > 1.02) p.y = -0.02;
+    const tw = .5 + .5 * Math.sin(t/700 + p.w);
+    cx.beginPath(); cx.arc(p.x*W, p.y*H, p.r*dpr*p.z*1.4, 0, 6.283);
+    cx.fillStyle = `rgba(${Math.min(255, r+90)},${Math.min(255, g+80)},${Math.min(255, b+70)},${(.25 + .5*tw) * p.z})`;
+    cx.fill();
+  }
+}
+addEventListener('resize', () => { sizeDust(); place(); });
+sizeDust();
+
+function loop(t) { frameShow(t); frameHero(); if (!reduce) frameDust(t); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+addEventListener('scroll', () => { if (fiche.classList.contains('open') && !fiche.classList.contains('sheet')) place(); }, {passive: true});
+
+/* ---------- collection ---------- */
+const grid = $('#grid');
+let filt = 'all', q = '';
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+function hay(p) { const vs = p.variants || [p]; return [p.brand, p.name, p.family, ...vs.flatMap(v => [v.name, ...(v.top||[]), ...(v.heart||[]), ...(v.base||[])])].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function drawGrid() {
+  const qq = q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const L = P.filter(p => (filt === 'all' || p.gender === filt) && (!qq || hay(p).includes(qq)));
+  $('#count').textContent = `${L.length} parfum${L.length > 1 ? 's' : ''}`;
+  grid.innerHTML = L.length ? '' : '<div class="empty" style="grid-column:1/-1">Aucun parfum trouvé. Écrivez-nous sur WhatsApp, nous l\'avons peut-être en boutique.</div>';
+  L.forEach((p, k) => {
+    const c = document.createElement('div'); c.className = 'card'; c.tabIndex = 0; c.setAttribute('role', 'button');
+    c.setAttribute('aria-label', `${p.brand} ${p.name}, voir la fiche`);
+    c.style.setProperty('--c', p.color); c.style.transitionDelay = (k % 4) * 60 + 'ms';
+    const sz = (p.variants ? p.variants.flatMap(v => v.sizes || []) : (p.sizes || []));
+    const szTxt = sz.length ? [...new Set(sz)].sort((a, b) => a - b).map(s => s + ' ml').slice(0, 3).join(' · ') : '';
+    c.innerHTML = `<div class="vis ${p.cut ? '' : 'photo'}"><span class="tag">${esc(p.gender || '—')}</span><img src="${p.img}" alt="" loading="lazy"></div>
+      <div class="info"><div class="b">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><div class="q"><span>${esc(p.variants ? '4 parfums' : (p.concentration || ''))}</span><span>${esc(szTxt)}</span></div></div>`;
+    grid.appendChild(c); io.observe(c);
+    bindFiche(c, () => p);
+  });
+}
+document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach(x => x.classList.toggle('on', x === b)); filt = b.dataset.f; drawGrid();
+}));
+$('#q').addEventListener('input', e => { q = e.target.value; drawGrid(); });
+drawGrid();
+</script>
+
+</body>
+</html>
